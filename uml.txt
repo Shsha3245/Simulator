@@ -1,0 +1,23 @@
+User									
+    |
+    | has-a	
+    v
+Wallet
+    |
+    | has-many
+    v
+Transaction		
+
+
+
+
+
+User
+    |
+    | 1-1
+    v
+Wallet
+    |
+    | 1-N
+    v
+Transaction												
