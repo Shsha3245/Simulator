@@ -1,9 +1,0 @@
-Klasörlerin görevleri:
-Klasör	Sorumluluk
-models/	Projenin veri ve nesne modellemesi
-business/	OOP iş mantığı
-database/	Tüm SQL erişiminin toplandığı ayrı veritabanı erişim katmanı
-schemas/	Veri biçimleri ve katmanlar arası veri yapıları
-tests/	Kendi yazdığın bileşenleri sınamak için test alanı
-frontend/	İleride geliştirilecek TSX arayüzü
-documentation/	UML, ekran görüntüleri ve sunum
