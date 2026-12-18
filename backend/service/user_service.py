@@ -14,7 +14,7 @@ class UserService:
             raise ValueError("Bu mail kayıtlı")
         new_user = User(username=username,email=email,hashed_password=hashed_password)
         self.db.add(new_user)
-        self.db.commit()
+        self.db.flush()
         self.db.refresh(new_user)
         return new_user
 

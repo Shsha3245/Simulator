@@ -15,12 +15,12 @@ class WalletService:
             raise ValueError("Cüzdan var")
         new_wallet = Wallet(user_id=user_id,balance=0)
         self.db.add(new_wallet)
-        self.db.commit()
+        self.db.flush()
         self.db.refresh(new_wallet)
         return new_wallet
 
     def deposit(self,wallet_id,amount):
-        if amount <0:
+        if amount <=0:
             raise ValueError("Geçersiz yatırım ")
         wallet = self.db.query(Wallet).filter(Wallet.wallet_id == wallet_id).first()
         if not wallet:
@@ -29,7 +29,7 @@ class WalletService:
         transaction = Transaction(wallet_id=wallet_id,transaction_type="deposit",amount=amount)
         self.db.add(transaction)
         self.db.add(wallet)
-        self.db.commit()
+        self.db.flush()
         self.db.refresh(wallet)
         self.db.refresh(transaction)
         return wallet,transaction
@@ -46,7 +46,7 @@ class WalletService:
         transaction =Transaction(wallet_id=wallet_id,transaction_type="withdraw",amount=amount)
         self.db.add(transaction)
         self.db.add(wallet)
-        self.db.commit()
+        self.db.flush()
         self.db.refresh(transaction)
         self.db.refresh(wallet)
         return wallet,transaction
